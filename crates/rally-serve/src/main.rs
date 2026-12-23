@@ -37,7 +37,7 @@ struct Args {
     mode: CompletionMode,
 
     #[arg(long)]
-    workspace_dir: PathBuf,
+    workspace_dir: Option<PathBuf>,
 
     #[arg(long, default_value_t = -2.5, allow_hyphen_values = true)]
     min_avg_logprob: f32,
@@ -67,7 +67,7 @@ fn main() -> Result<()> {
     let engine = CompletionEngine::load(&args.model_dir, &tokenizer, device, dtype, args.q8)?;
 
     let collector = Some(ProjectContextCollector::new(
-        args.workspace_dir,
+        args.workspace_dir.unwrap_or_else(|| PathBuf::from(".")),
         DEFAULT_MAX_CONTEXT_CHARS,
     ));
     let min_avg_logprob = (!args.no_confidence_gate).then_some(args.min_avg_logprob);
