@@ -1,0 +1,20 @@
+[package]
+name = "rally-data"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+memmap2.workspace = true
+rally-tokenizer = { path = "../rally-tokenizer" }
+rand.workspace = true
+rand_chacha.workspace = true
+rayon.workspace = true
+serde.workspace = true
+syn.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile = "3.27"

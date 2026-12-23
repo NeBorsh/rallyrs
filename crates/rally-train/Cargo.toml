@@ -1,0 +1,23 @@
+[package]
+name = "rally-train"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+cuda = ["rally-model/cuda"]
+
+[dependencies]
+anyhow.workspace = true
+candle-core.workspace = true
+candle-nn.workspace = true
+clap.workspace = true
+rally-data = { path = "../rally-data" }
+rally-model = { path = "../rally-model" }
+rally-tokenizer = { path = "../rally-tokenizer" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile = "3.27"

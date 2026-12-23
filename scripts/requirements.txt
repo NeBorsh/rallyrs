@@ -1,0 +1,5 @@
+# Minimal dependencies for high-throughput GPU pretraining (`scripts/train_torch.py`).
+# Runtime inference (`rally-serve`) and data prep (`rally-data`, `rally-tokenizer`) are 100% pure Rust.
+torch>=2.2.0
+safetensors>=0.4.0
+numpy>=1.26.0

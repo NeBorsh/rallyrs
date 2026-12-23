@@ -1,0 +1,21 @@
+/target
+/colab
+Cargo.lock
+
+# Local datasets, trained weights, and checkpoints
+/data
+/checkpoints
+/artifacts
+*.safetensors
+*.bin
+*.pt
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.env
+
+# Python training tooling
+__pycache__/
+*.pyc
+.venv/

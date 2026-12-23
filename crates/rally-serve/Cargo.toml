@@ -1,0 +1,27 @@
+[package]
+name = "rally-serve"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+cuda = ["rally-model/cuda"]
+
+[dependencies]
+anyhow.workspace = true
+candle-core.workspace = true
+candle-nn.workspace = true
+clap.workspace = true
+rally-model = { path = "../rally-model" }
+rally-tokenizer = { path = "../rally-tokenizer" }
+quote = "1.0"
+rand.workspace = true
+rand_chacha.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+syn.workspace = true
+tiny_http.workspace = true
+
+[dev-dependencies]
+tempfile = "3.27"
