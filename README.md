@@ -1,3 +1,5 @@
+<p align="center"><img src="images/rallyrs-badge.png" alt="rally.rs" width="300"></p>
+
 # rallyrs
 
 A small (~138M) Rust-only Fill-in-the-Middle code completion model.
