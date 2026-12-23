@@ -15,11 +15,11 @@ use rally_serve::{
     about = "Run the local Rust FIM code completion server for Zed"
 )]
 struct Args {
-    #[arg(long)]
+    #[arg(long, default_value = ".")]
     model_dir: PathBuf,
 
-    #[arg(long, default_value = "artifacts/tokenizer.json")]
-    tokenizer: PathBuf,
+    #[arg(long)]
+    tokenizer: Option<PathBuf>,
 
     #[arg(long, default_value = "127.0.0.1")]
     host: String,
@@ -61,11 +61,15 @@ fn main() -> Result<()> {
         args.model_dir.display(),
         args.q8
     );
-    let engine = CompletionEngine::load(&args.model_dir, &args.tokenizer, device, dtype, args.q8)?;
+    let tokenizer = args
+        .tokenizer
+        .unwrap_or_else(|| args.model_dir.join("tokenizer.json"));
+    let engine = CompletionEngine::load(&args.model_dir, &tokenizer, device, dtype, args.q8)?;
 
-    let collector = args
-        .workspace_dir
-        .map(|dir| ProjectContextCollector::new(dir, DEFAULT_MAX_CONTEXT_CHARS));
+    let collector = Some(ProjectContextCollector::new(
+        args.workspace_dir.unwrap_or_else(|| PathBuf::from(".")),
+        DEFAULT_MAX_CONTEXT_CHARS,
+    ));
     let min_avg_logprob = (!args.no_confidence_gate).then_some(args.min_avg_logprob);
     let addr = format!("{}:{}", args.host, args.port);
     serve_http(&addr, engine, args.mode, collector, min_avg_logprob)

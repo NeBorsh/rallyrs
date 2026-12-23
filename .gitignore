@@ -6,6 +6,7 @@ Cargo.lock
 /data
 /checkpoints
 /artifacts
+/rallyrs
 *.safetensors
 *.bin
 *.pt
